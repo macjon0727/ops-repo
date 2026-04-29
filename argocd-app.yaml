@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: team-board
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/macjon0727/ops-repo.git  # ⭐️ 강민준 님의 찐 레포 주소!
+    targetRevision: main
+    path: team-board  # ⭐️ 아까 예쁘게 만든 폴더 이름
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: team-board
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
